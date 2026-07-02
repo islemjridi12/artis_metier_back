@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+# Secrets Kubernetes — jamais dans Git
+k8s/**/secret.yaml
+k8s/**/*-secret.yaml
+
+# Garder uniquement le template
+!k8s/**/secret.template.yaml
+.docker/

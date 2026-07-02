@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: artis-metier-config
+  namespace: artis
+data:
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "none"
+  SPRING_JPA_SHOW_SQL: "true"
+  SPRING_FLYWAY_ENABLED: "false"
+  SPRING_LIQUIBASE_ENABLED: "false"
+
+  # Dual Datasource — DNS Kubernetes
+  APP_DATASOURCE_PROD_URL: "jdbc:postgresql://postgresql:5432/artisdb"
+  APP_DATASOURCE_PROD_USERNAME: "postgres"
+  APP_DATASOURCE_DEMO_URL: "jdbc:postgresql://postgresql:5432/artisdb_demo"
+  APP_DATASOURCE_DEMO_USERNAME: "postgres"
+
+  # Keycloak — DNS Kubernetes
+  APP_KEYCLOAK_URL: "http://keycloak:8080"
+  KEYCLOAK_ADMIN_USERNAME: "admin"
+  KEYCLOAK_ADMIN_PASSWORD: "admin"
+
+  # Upload — chemin dans le pod
+  APP_UPLOAD_DIR: "/app/images"
+  SPRING_WEB_RESOURCES_STATIC_LOCATIONS: "classpath:/static/,file:/app/images/"
+  SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: "5MB"
+  SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: "5MB"
+
+  # Platform — DNS Kubernetes
+  APP_PLATFORM_URL: "http://saas-platform:8081"
+
+  # Monitoring — Actuator + Prometheus
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,prometheus,metrics"
+  MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+  MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
+  MANAGEMENT_HEALTH_LIVENESSSTATE_ENABLED: "true"
+  MANAGEMENT_HEALTH_READINESSSTATE_ENABLED: "true"
+  MANAGEMENT_METRICS_TAGS_APPLICATION: "artis-metier"
+  MANAGEMENT_METRICS_TAGS_NAMESPACE: "artis"

@@ -2,6 +2,7 @@ package com.userservice.artis_backend.authentication.controller;
 
 import com.userservice.artis_backend.authentication.dto.ChangePasswordRequest;
 import com.userservice.artis_backend.authentication.dto.LoginRequest;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -33,7 +34,8 @@ public class AuthController {
     private String keycloakUrl;
 
     private final RestTemplate restTemplate = new RestTemplate();
-
+    @Operation(summary = "Login utilisateur",
+            description = "Authentifie via Keycloak ROPC et retourne un JWT avec claims tenantDomain et accountType")
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest req) {
 
@@ -153,14 +155,15 @@ public class AuthController {
             return false;
         }
     }
-
+    @Operation(summary = "Changer le mot de passe",
+            description = "Met a jour le mot de passe dans Keycloak et retire l'action UPDATE_PASSWORD")
     @PostMapping("/change-password")
     public ResponseEntity<?> changePassword(@RequestBody ChangePasswordRequest req) {
 
         String adminToken = getAdminToken(req.getRealm());
         String userId     = findUserId(req.getRealm(), req.getEmail(), adminToken);
 
-        // 3️⃣ Changer le mot de passe
+        //  Changer le mot de passe
         String resetUrl = keycloakUrl + "/admin/realms/" + req.getRealm()
                 + "/users/" + userId + "/reset-password";
 
@@ -181,7 +184,7 @@ public class AuthController {
                 Void.class
         );
 
-        // 🔥 4️⃣ Retirer UPDATE_PASSWORD des requiredActions
+        //  Retirer UPDATE_PASSWORD des requiredActions
         String userUrl = keycloakUrl + "/admin/realms/" + req.getRealm()
                 + "/users/" + userId;
 
