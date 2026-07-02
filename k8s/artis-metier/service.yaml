@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: artis-metier-service
+  namespace: artis
+  labels:
+    app: artis-metier
+spec:
+  selector:
+    app: artis-metier
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8082
+      targetPort: 8082
+  type: ClusterIP
