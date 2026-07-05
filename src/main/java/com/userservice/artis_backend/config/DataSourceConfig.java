@@ -41,6 +41,12 @@ public class DataSourceConfig {
     private HikariDataSource prodPool;
     private HikariDataSource demoPool;
 
+
+    //À chaque requête, le backend lit le token JWT Keycloak pour récupérer le domaine du tenant et le type de compte.
+    // Si le compte est DEMO, il utilise la base artisdb_demo et un schéma demo_nomTenant.
+    // Sinon, il utilise la base artisdb et un schéma tenant_nomTenant.
+    // Ces informations sont stockées temporairement dans TenantContext, puis DataSourceConfig choisit le bon pool de connexion et applique SET search_path.
+    // Ainsi, toutes les requêtes SQL sont automatiquement dirigées vers le schéma du tenant concerné.
     @Bean
     @Primary
     public DataSource dataSource() {
@@ -108,4 +114,19 @@ public class DataSourceConfig {
             @Override public boolean isWrapperFor(Class<?> c) throws SQLException { return prodPool.isWrapperFor(c); }
         };
     }
+
+    //JWT:
+    //tenantDomain = demo123
+    //accountType = DEMO
+    //
+    //TenantFilter:
+    //database = artisdb_demo
+    //schema = demo_demo123
+    //
+    //DataSourceConfig:
+    //utilise demo-pool
+    //exécute SET search_path TO demo_demo123, public
+    //
+    //Résultat:
+    //les requêtes utilisent les tables du schéma demo_demo123
 }

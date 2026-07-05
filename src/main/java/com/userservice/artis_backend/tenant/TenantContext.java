@@ -1,7 +1,7 @@
 package com.userservice.artis_backend.tenant;
 
 public class TenantContext {
-
+//TenantContext utilise ThreadLocal, donc les informations sont liées uniquement à la requête en cours.
     private static final ThreadLocal<String> currentSchema = new ThreadLocal<>();
     private static final ThreadLocal<String> currentDomain = new ThreadLocal<>();
     private static final ThreadLocal<String> currentDatabase = new ThreadLocal<>();
@@ -14,7 +14,7 @@ public class TenantContext {
 
     public static void setDatabase(String database) { currentDatabase.set(database); }
     public static String getDatabase()              { return currentDatabase.get(); }
-
+//C’est important pour éviter qu’une requête d’un tenant réutilise les informations d’un autre tenant.
     public static void clear() {
         currentSchema.remove();
         currentDomain.remove();
